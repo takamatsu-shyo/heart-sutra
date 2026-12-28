@@ -58,6 +58,7 @@ body.title h1{margin:0 0 4px;font-size:44px;line-height:1.15}
 </style>
 <header><b class="br">雲水修行</b><button id="snd" aria-pressed="false">音を出す</button><button id="bk">結末帖</button><button id="top">表紙へ</button></header>
 <main><div id="pic"></div><section id="panel" aria-live="polite"></section></main>
+<script src="../share.js"></script>
 <script>
 {
 /*LOGIC*/
@@ -337,7 +338,19 @@ function ending(foc){
   const top=['j','e','m','w'].sort((a,b)=>S.st[b]-S.st[a])[0];
   const say={j:'よう坐った。次は、坐っておらん時を見せてみよ。',e:'目はよい。よい目ほど、足もとを忘れる。',m:'人の荷がよう見える。自分の荷も、時には下ろせ。',w:'お前がおると堂が落ち着く。たまには乱れてみよ。'}[top];
   const early=['mon','nige'].includes(S.end);
-  show(`<p class="when">結末 ${Object.keys(ends).filter(k=>END[k]).length}/11</p><h2 tabindex="-1">${ruby(e.t)}</h2><p class="picked">${e.k}</p><p>${e.x}</p>${early?'':`<p class="note">${S.fl.name||''}へ、老師の一言<br><span class="br" style="font-size:21px;color:var(--ink)">「${say}」</span>${S.fl.fr>=2?'<br>玄順とは、その後も長く便りを交わしている。':''}</p>`}<p class="note">挿絵: ${cap(EINK[S.end])}</p><div class="row">${S.prev&&early?'<button class="main" id="ud">選ぶ前に戻る</button>':''}<button class="${early?'alt':'main'}" id="st">もう一度入門する</button><button class="alt" id="b2">結末帖</button></div>`,foc);
+  show(`<p class="when">結末 ${Object.keys(ends).filter(k=>END[k]).length}/11</p><h2 tabindex="-1">${ruby(e.t)}</h2><p class="picked">${e.k}</p><p>${e.x}</p>${early?'':`<p class="note">${S.fl.name||''}へ、老師の一言<br><span class="br" style="font-size:21px;color:var(--ink)">「${say}」</span>${S.fl.fr>=2?'<br>玄順とは、その後も長く便りを交わしている。':''}</p>`}<p class="note">挿絵: ${cap(EINK[S.end])}</p>${Share.bar('alt')}<div class="row">${S.prev&&early?'<button class="main" id="ud">選ぶ前に戻る</button>':''}<button class="${early?'alt':'main'}" id="st">もう一度入門する</button><button class="alt" id="b2">結末帖</button></div>`,foc);
+  const im=$('pic').querySelector('img'),w=WORK[EINK[S.end][1]],nm=S.fl.name;
+  Share.set({file:'unsui-shugyo',text:`${early?'雲外寺の門を叩きました。':'雲外寺で一年を過ごしました。'}結末は「${e.t}」。${e.k}。`,glyphs:say+(nm||'')+'雲水修行ゲームへ、老師の一言',draw(c,W,H){
+    const st=getComputedStyle(document.body),v=k=>st.getPropertyValue(k).trim();
+    c.fillStyle=v('--field');c.fillRect(0,0,W,870);
+    const iw=im.naturalWidth||1,ih=im.naturalHeight||1,k=Math.min(860/iw,700/ih),x=(W-iw*k)/2,y=(850-ih*k)/2;
+    c.save();c.shadowColor='#0007';c.shadowBlur=34;c.shadowOffsetY=16;c.fillStyle=v('--mt');c.fillRect(x-22,y-36,iw*k+44,ih*k+72);c.restore();
+    c.fillStyle='#c9a96a';c.fillRect(x,y-14,iw*k,ih*k+28);if(im.naturalWidth)c.drawImage(im,x,y,iw*k,ih*k);
+    c.fillStyle='#fff';c.fillRect(0,870,W,H-870);c.fillStyle='#1c1a22';c.textAlign='left';c.font=Share.font(84);c.fillText(e.t,60,985);
+    c.font=Share.font(38,false);c.fillStyle='#5c5763';c.fillText(e.k,60,1050);
+    if(!early){c.fillStyle='#1c1a22';c.font=Share.font(42);Share.text(c,`「${say}」`,60,1132,W-120,60)}
+    c.fillStyle='#5c5763';c.font=Share.font(22,false);c.fillText(`${w[0]} ${w[2]} / Wikimedia Commons`,60,H-98);
+    Share.foot(c,'雲水修行ゲーム'+(nm?'　'+nm:''),'#1c1a22')}});
 }
 const HINT={satori:'最後の問いのあと、道場に残る',yako:'言葉がなめらかになりすぎると',hashira:'規矩を守り、道場に残る',mizai:'道場に残る、ただそれだけ',sato:'人を思い、里へ',kara:'里へ。ただし、静かに',tabi:'笠をかぶって',neko:'小さな命を三度気にかけ、旅へ',ie:'衣を返す',nige:'雨の夜に',mon:'最初の一歩で'};
 function book(foc){show(`<h2 tabindex="-1">結末帖</h2><p>出会った結末が、ここに書き留められる。</p><button class="main" id="cl">戻る</button><ul id="book">${Object.keys(END).map(k=>`<li><span class="br">${ends[k]?END[k].t:'？'}</span><small>${ends[k]?END[k].k:'手がかり: '+HINT[k]}</small></li>`).join('')}</ul>`,foc)}

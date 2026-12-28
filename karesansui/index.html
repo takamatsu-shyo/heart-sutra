@@ -72,7 +72,7 @@ main.side #dn1,main.side #dn2,main.side #dn3{display:none}main.side #dn0{width:a
 #bars button[aria-pressed=true]{background:#efe3cc;color:#2b211a}
 #bars u{height:6px;border-radius:3px;background:#0006;overflow:hidden}#bars b{display:block;height:100%;background:#efe3cc}
 #bars [aria-pressed=true] u{background:#2b211a44}#bars [aria-pressed=true] b{background:var(--red)}
-#deck #why{font-size:14px}
+#deck #why{font-size:14px}#shr .sharebar button{flex:1;min-height:40px;font-size:14px}
 #poem{border-block:1px solid #7d624b;padding:8px 0}#deck #ku{font:600 17px/1.55 'Shippori Mincho','Hiragino Mincho ProN','Noto Serif JP',serif;letter-spacing:.03em}#ku span{display:inline-block;margin-right:.6em}#deck #hyo{font-size:14px;color:var(--dim);margin-top:2px}
 .cards button:disabled{opacity:.6}.cards .ok{display:inline-block;background:var(--red);color:#fff;border-radius:4px;padding:0 7px;margin-left:6px;font-size:12px}.kuc{display:block;margin-top:3px;font-family:'Shippori Mincho','Noto Serif JP',serif}
 label{display:flex;gap:10px;align-items:center;font-size:14px;white-space:nowrap}
@@ -87,7 +87,7 @@ input[type=range]{flex:1;height:30px;accent-color:#efe3cc;margin:0}
 #tut .row button{background:none;color:#2b211a;border-color:#2b211a66;min-height:40px}#tut .row .go{background:var(--red);color:#fff;border-color:var(--red)}
 #tut.ok{background:#dfe6bd}
 #tut .bar button{background:none;color:#2b211a;border-color:#2b211a66;min-height:44px;margin:-6px 0;padding:4px 12px;font-size:14px}#tut .row:empty{display:none}
-body.tut #p1 .sv,body.tut #air,body.tut #poem,body.tut #view .head{display:none}body.tut:not(.dm) #view>.row{display:none}body.dm #bars,body.dm #why{display:none}
+body.tut #shr,body.tut #p1 .sv,body.tut #air,body.tut #poem,body.tut #view .head{display:none}body.tut:not(.dm) #view>.row{display:none}body.dm #bars,body.dm #why{display:none}
 .hint{animation:hint 1.1s ease-in-out infinite alternate;outline:3px solid #ffd98a;outline-offset:2px}@keyframes hint{to{outline-color:#ffd98a33;outline-offset:6px}}
 .tx{background:none;border:0;padding:0;min-height:32px;text-decoration:underline;text-underline-offset:4px;color:#ffe2ae;font-size:14px;justify-self:start}
 body.tut #theme,body.tut #gcount,body.tut #tip,body.tut #dn,body.tut #again,body.tut #next,body.tut .gi,body.tut #why:empty{display:none}
@@ -104,6 +104,7 @@ body.tut #theme,body.tut #gcount,body.tut #tip,body.tut #dn,body.tut #again,body
 <div class="head"><div><h2 id="mei"></h2><p id="rank"></p></div><div id="seal" class="min"></div></div>
 <div id="poem"><p id="ku" lang="ja"></p><p id="hyo"></p></div>
 <div id="bars"></div><p id="why" aria-live="polite"></p>
+<div id="shr"></div>
 <div class="row"><button class="sv">縁側から見る</button><button id="again">もう一度</button><button class="model">お手本</button><button class="go" id="next">次へ</button></div></section>
 <section id="demo" hidden><h2 id="dt"></h2><p id="dn"></p><button class="tx gi"></button><p id="ds" aria-live="polite"></p>
 <div class="row"><button class="sv">縁側から見る</button><button id="dback">自分の庭へ</button><button class="go" id="duse">早送り</button></div></section>
@@ -183,6 +184,7 @@ body.scene main{padding:0}body.scene main.side #bed{border:0;box-shadow:none;bor
 <li><b>俳句と講評</b>　その日の空と庭の姿を詠む。足跡や引き残しも、点は引かれるが、句では景色のうち。</li>
 <li><b>段位</b>　50点未満は習、50から佳、65から雅、80から寂、92から幽玄。幽玄に届けば、その庭は合格。</li></ul>
 </div></dialog>
+<script src="../share.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),W=720,H=900,N=W*H,P=13,TAU=Math.PI*2;
@@ -954,10 +956,19 @@ function ui(){document.querySelector('main').classList.toggle('enl',enL());
  $('undo').disabled=!ops.length||undos<1;$('undo').textContent=st.free?'戻す':`戻す（${undos}）`;$('air').firstChild.style.transform='';
  $('rakes').innerHTML=RK.map(([n,c],i)=>`<button data-r="${i}" aria-pressed="${i==rake}" ${st.r.includes(i)?'':'disabled'}><svg viewBox="0 0 80 15" fill="currentColor" aria-hidden="true"><rect x="${40-c*2.6}" width="${c*5.2}" height="4"/>${Array.from({length:c},(_,j)=>`<rect x="${40-c*2.6+j*5.2+1.6}" y="4" width="2" height="10"/>`).join('')}</svg>${n}</button>`).join('')+(st.rock?`<button data-r="3" aria-pressed="${rake==3}"><svg viewBox="0 0 80 15" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M14 13Q40 -4 66 13M27 7v7M40 4v9M53 7v7"/></svg>橋 ${2-bridges()}</button>`:'');$('rakes').style.gridTemplateColumns=st.rock?'repeat(4,1fr)':'';
  $('tip').textContent=st.rock?(!ops.length?'岩をなぞって池を彫る。真ん中は島に残す。':rake==3?'岸から岸へなぞって架ける。':bridges()<2&&left()<st.b-1?'「橋」を選び、池の西に二つ架ける。':'滝口の下まで彫れば、水が流れ込む。'):left()<=0?'息をすべて使いました。':!ops.length?(st.ring?'砂を縁から縁へ引く。石に触れると水紋。':'縁から縁へ、石を縫って引く。'):st.ring?'筋を先に、水紋は後に。':'前の流れに添わせると筋が揃う。';
+ if(phase==2&&result&&!T)shareUi();
  if(phase==2&&result){$('mei').textContent=result.name;const s=result.s,ri=RANK.findLastIndex(r=>s>=r[0]),nx=RANK[ri+1];$('seal').textContent=RANK[ri][1]+' '+s;if(result.poem){$('ku').innerHTML=result.poem.ku.slice(0,3).map(t=>`<span>${t}</span>`).join('');$('hyo').textContent=result.poem.hyo}$('rank').textContent=`100点中${s}点。`+(s<PASS?`あと${PASS-s}点で合格`:'合格')+(ON.includes(si)?open6()?'。名庭「龍安寺」へ進める':`（合格した庭 ${cleared()} / ${ON.length}）`:'');{const n=nextI();$('next').hidden=n==si;$('next').textContent=n<0?okd(FM)?'結びへ':'庭を選ぶ':n==FM?'龍安寺へ':'次の庭へ'}
   const ks=ORD.filter(k=>k in result.q),lose=k=>FULL[k]-result.pt[k],w=ks.reduce((a,b)=>lose(b)>lose(a)?b:a);
   $('bars').innerHTML=ks.map(k=>`<button data-k="${k}" aria-pressed="${k==sel}"><span>${AX[k].replace("砂の","").replace("筋の","")}</span><u><b style="width:${result.pt[k]/FULL[k]*100}%"></b></u><span>${result.pt[k]}/${FULL[k]}</span></button>`).join('');
   $('why').textContent=sel?result.why[sel]:lose(w)?`伸びしろは「${AX[w]}」。項目に触れると理由が出る。`:'項目に触れると理由が見られる。'}}
+// 結果の共有: いま見えている眺め(上から・縁側から)をそのまま一枚にする
+function shareUi(){const{s,name,poem}=result,rk=RANK.findLast(r=>s>=r[0])[1],ku=(poem?.ku||[]).slice(0,3),g=st.name,sky=skyText();if(!$('shr').firstChild)$('shr').innerHTML=Share.bar();
+ Share.set({file:'karesansui',text:`枯山水「${g}」をつくりました。${s}点・${rk}。${ku.length?'\n'+ku.join('　'):''}`,glyphs:name+sky+'石と息の枯山水',draw(c,W,H){
+  c.fillStyle='#3d2e23';c.fillRect(0,0,W,H);const sd=side;if(sd)draw3();const w=sd?W-80:736,x=(W-w)/2,h=920;c.fillStyle='#6b6a62';c.fillRect(x-10,30,w+20,h+20);Share.cover(c,$(sd?'side':'sand'),x,40,w,h);
+  c.textAlign='center';c.fillStyle='#f6eedd';c.font=Share.font(52);let y=1048;const l=ku.join('　');if(l&&c.measureText(l).width>W-120)c.font=Share.font(44);c.fillText(l,W/2,y);
+  c.font=Share.font(66);c.textAlign='left';c.fillText(name,60,1172);c.font=Share.font(30,false);c.fillStyle='#d3c3aa';c.fillText(g+'　'+sky,60,1226);
+  c.font=Share.font(56);const t=rk+' '+s,tw=c.measureText(t).width+44;c.fillStyle='#b8321f';c.fillRect(W-60-tw,1106,tw,86);c.fillStyle='#fff';c.fillText(t,W-60-tw+22,1168);
+  Share.foot(c,'石と息の枯山水','#f6eedd')}})}
 function lay(n){stones=Array.from({length:n},(_,i)=>mkStone(i,n));const z=st.zone||[0,0,W,H],w=z[2]-z[0],c=w<400?2:n>9?5:Math.min(3,n),rows=Math.ceil(n/c);stones.forEach((s,i)=>{const r=i/c|0,m=Math.min(c,n-r*c);s.x=(z[0]+z[2])/2+(i%c-(m-1)/2)*(n>9?138:w<400?150:200);s.y=(z[1]+z[3])/2+(r-(rows-1)/2)*170})}
 function load(i,d){D=null;Ti=null;document.body.classList.remove('scene');$('gate').hidden=true;setSide(false);sel=null;si=i;st=ST[i];phase=0;ops=[];undos=st.undo;if(d&&!d.m&&(!st.rock!=!d.rk||(st.v|0)!=(d.v|0)&&d.v!==-1))d=null;if(d?.env){Object.assign(env,d.env);sun=d.sun??.15}else sun=roll(i);parts=[];sweep=null;result=null;cur=drag=null;rake=st.r[st.r.length-1];lay(st.n);if(i==FM&&!d){lay(st.n);MD[FM].st.forEach((q,j)=>{[stones[j].x,stones[j].y,stones[j].a]=q})}
  if(d){lay(d.st.length);d.st.forEach((q,j)=>{[stones[j].x,stones[j].y,stones[j].a]=q});ops=d.ops;undos=d.u;rake=d.r}
